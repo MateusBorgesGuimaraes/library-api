@@ -7,6 +7,7 @@ import {
   OneToMany,
   CreateDateColumn,
   UpdateDateColumn,
+  type Relation,
 } from 'typeorm';
 
 import { Author } from '../../authors/entities/author.entity.js';
@@ -21,22 +22,22 @@ export class Book {
   @Column({ length: 180 })
   title: string;
 
-  @Column({ unique: true, nullable: true, length: 20 })
+  @Column({ type: 'varchar', length: 20, nullable: true })
   isbn: string | null;
 
   @Column({ type: 'text', nullable: true })
   description: string | null;
 
-  @Column({ nullable: true, length: 100 })
+  @Column({ type: 'varchar', length: 100, nullable: true })
   publisher: string | null;
 
   @Column({ type: 'int', nullable: true })
   publicationYear: number | null;
 
-  @Column({ nullable: true, length: 100 })
+  @Column({ type: 'varchar', length: 100, nullable: true })
   language: string | null;
 
-  @Column({ nullable: true, length: 500 })
+  @Column({ type: 'varchar', length: 500, nullable: true })
   coverImageUrl: string | null;
 
   @Column({ default: true })
@@ -44,14 +45,14 @@ export class Book {
 
   @ManyToMany(() => Author, (author) => author.books)
   @JoinTable({ name: 'book_authors' })
-  authors: Author[];
+  authors: Relation<Author[]>;
 
   @ManyToMany(() => Category, (category) => category.books)
   @JoinTable({ name: 'book_categories' })
-  categories: Category[];
+  categories: Relation<Category[]>;
 
   @OneToMany(() => BookCopy, (copy) => copy.book)
-  copies: BookCopy[];
+  copies: Relation<BookCopy[]>;
 
   @CreateDateColumn()
   createdAt: Date;

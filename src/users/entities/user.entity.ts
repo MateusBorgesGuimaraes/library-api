@@ -1,7 +1,12 @@
-import { Column, Entity, PrimaryGeneratedColumn } from 'typeorm';
-import { UpdateDateColumn } from 'typeorm/browser';
-import { CreateDateColumn } from 'typeorm/browser';
-import { OneToMany } from 'typeorm/browser';
+import {
+  Column,
+  Entity,
+  PrimaryGeneratedColumn,
+  UpdateDateColumn,
+  CreateDateColumn,
+  OneToMany,
+  type Relation,
+} from 'typeorm';
 import { Reservation } from '../../reservations/entities/reservation.entity.js';
 import { EventRegistration } from '../../events/entities/event-registration.entity.js';
 import { Post } from '../../posts/entities/post.entity.js';
@@ -24,7 +29,7 @@ export class User {
   email: string;
 
   @Column({ select: false })
-  password: string;
+  passwordHash: string;
 
   @Column({
     type: 'enum',
@@ -34,13 +39,13 @@ export class User {
   role: UserRole;
 
   @OneToMany(() => Reservation, (reservation) => reservation.user)
-  reservations: Reservation[];
+  reservations: Relation<Reservation[]>;
 
   @OneToMany(() => Post, (post) => post.author)
-  posts: Post[];
+  posts: Relation<Post[]>;
 
   @OneToMany(() => EventRegistration, (registration) => registration.user)
-  eventRegistrations: EventRegistration[];
+  eventRegistrations: Relation<EventRegistration[]>;
 
   @CreateDateColumn()
   createdAt: Date;

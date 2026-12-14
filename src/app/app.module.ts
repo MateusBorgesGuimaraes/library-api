@@ -4,6 +4,13 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
+import { AuthModule } from '../auth/auth.module.js';
+import { BooksModule } from '../books/books.module.js';
+import { ReservationsModule } from '../reservations/reservations.module.js';
+import { EventsModule } from '../events/events.module.js';
+import { PostsModule } from '../posts/posts.module.js';
+import { UsersModule } from '../users/users.module.js';
+import { CategoriesModule } from '../categories/categories.module.js';
 
 @Module({
   imports: [
@@ -25,6 +32,14 @@ import { AppService } from './app.service.js';
         synchronize: configService.get<string>('DATABASE_SYNCHRONIZE') === '1',
       }),
     }),
+    AuthModule,
+    BooksModule,
+    ReservationsModule,
+    EventsModule,
+    PostsModule,
+    UsersModule,
+    AuthModule,
+    CategoriesModule,
   ],
   controllers: [AppController],
   providers: [AppService],

@@ -5,6 +5,7 @@ import {
   ManyToOne,
   CreateDateColumn,
   UpdateDateColumn,
+  type Relation,
 } from 'typeorm';
 
 import { Book } from './book.entity.js';
@@ -34,7 +35,7 @@ export class BookCopy {
   @ManyToOne(() => Book, (book) => book.copies, {
     onDelete: 'RESTRICT',
   })
-  book: Book;
+  book: Relation<Book>;
 
   @CreateDateColumn()
   createdAt: Date;

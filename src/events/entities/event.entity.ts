@@ -5,6 +5,7 @@ import {
   OneToMany,
   CreateDateColumn,
   UpdateDateColumn,
+  type Relation,
 } from 'typeorm';
 
 import { EventRegistration } from './event-registration.entity.js';
@@ -29,7 +30,7 @@ export class Event {
   @Column({ type: 'text' })
   description: string;
 
-  @Column({ nullable: true, length: 500 })
+  @Column({ type: 'varchar', length: 500, nullable: true })
   coverImageUrl: string | null;
 
   @Column({ type: 'timestamptz' })
@@ -52,7 +53,7 @@ export class Event {
   status: EventStatus;
 
   @OneToMany(() => EventRegistration, (registration) => registration.event)
-  registrations: EventRegistration[];
+  registrations: Relation<EventRegistration[]>;
 
   @CreateDateColumn()
   createdAt: Date;

@@ -5,6 +5,7 @@ import {
   ManyToOne,
   CreateDateColumn,
   Unique,
+  type Relation,
 } from 'typeorm';
 
 import { User } from '../../users/entities/user.entity.js';
@@ -31,7 +32,7 @@ export class EventRegistration {
   @ManyToOne(() => User, (user) => user.eventRegistrations, {
     onDelete: 'RESTRICT',
   })
-  user: User;
+  user: Relation<User>;
 
   @ManyToOne(() => Event, (event) => event.registrations, {
     onDelete: 'CASCADE',

@@ -1,22 +1,21 @@
 import {
   Controller,
   Get,
-  Post,
-  Body,
   Patch,
   Param,
   Delete,
+  UseGuards,
+  Req,
 } from '@nestjs/common';
 import { UsersService } from './users.service.js';
+import { AuthTokenGuard } from '../auth/guards/auth-token.guard.js';
+import { REQUEST_TOKEN_PAYLOAD_KEY } from '../auth/auth.constants.js';
+import { type Request } from 'express';
 
+@UseGuards(AuthTokenGuard)
 @Controller('users')
 export class UsersController {
   constructor(private readonly usersService: UsersService) {}
-
-  @Post()
-  create(@Body() createUserDto: string) {
-    return this.usersService.create(createUserDto);
-  }
 
   @Get()
   findAll() {
@@ -24,8 +23,9 @@ export class UsersController {
   }
 
   @Get(':id')
-  findOne(@Param('id') id: string) {
-    return this.usersService.findOne(+id);
+  findOne(@Param('id') id: string, @Req() req: Request) {
+    console.log(req[REQUEST_TOKEN_PAYLOAD_KEY]?.sub);
+    return this.usersService.findOne(id);
   }
 
   @Patch(':id')

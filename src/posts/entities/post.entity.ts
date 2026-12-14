@@ -11,6 +11,7 @@ import {
 
 import { User } from '../../users/entities/user.entity.js';
 import { PostCategory } from './post-category.entity.js';
+import { type Relation } from 'typeorm';
 
 export enum PostStatus {
   DRAFT = 'draft',
@@ -31,7 +32,7 @@ export class Post {
   @Column({ type: 'text' })
   content: string;
 
-  @Column({ nullable: true, length: 500 })
+  @Column({ type: 'varchar', nullable: true, length: 500 })
   coverImageUrl: string | null;
 
   @Column({
@@ -47,7 +48,7 @@ export class Post {
   @ManyToOne(() => User, (user) => user.posts, {
     onDelete: 'RESTRICT',
   })
-  author: User;
+  author: Relation<User>;
 
   @ManyToMany(() => PostCategory, (category) => category.posts)
   @JoinTable({ name: 'post_categories_relation' })
