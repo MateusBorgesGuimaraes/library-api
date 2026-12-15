@@ -9,21 +9,32 @@ import { JwtService } from '@nestjs/jwt';
 import { Request } from 'express';
 import jwtConfig from '../config/jwt.config.js';
 import { type ConfigType } from '@nestjs/config';
-import { REQUEST_TOKEN_PAYLOAD_KEY } from '../auth.constants.js';
+import { IS_PUBLIC_KEY, REQUEST_TOKEN_PAYLOAD_KEY } from '../auth.constants.js';
+import { Reflector } from '@nestjs/core';
 
 @Injectable()
 export class AuthTokenGuard implements CanActivate {
   constructor(
     private readonly jwtService: JwtService,
+    private readonly reflector: Reflector,
     @Inject(jwtConfig.KEY)
     private readonly jwtConfiguration: ConfigType<typeof jwtConfig>,
   ) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
-    const request: Request = context.switchToHttp().getRequest();
+    const isPublic = this.reflector.getAllAndOverride<boolean>(IS_PUBLIC_KEY, [
+      context.getHandler(),
+      context.getClass(),
+    ]);
+
+    if (isPublic) {
+      return true;
+    }
+    const request = context.switchToHttp().getRequest<Request>();
     const token = this.extractTokenFromHeader(request);
+
     if (!token) {
-      throw new UnauthorizedException('Não logado');
+      throw new UnauthorizedException('Não autenticado');
     }
 
     try {
@@ -33,22 +44,22 @@ export class AuthTokenGuard implements CanActivate {
       );
 
       request[REQUEST_TOKEN_PAYLOAD_KEY] = payload;
-    } catch (error) {
-      if (error instanceof Error) {
-        throw new UnauthorizedException(error.message);
-      }
-
-      throw new UnauthorizedException('Token inválido');
+    } catch {
+      throw new UnauthorizedException('Token inválido ou expirado');
     }
 
     return true;
   }
 
-  extractTokenFromHeader(request: Request): string | undefined {
-    const authorization = request.headers?.authorization;
+  private extractTokenFromHeader(request: Request): string | undefined {
+    const authorization = request.headers.authorization;
 
-    if (!authorization || typeof authorization !== 'string') return;
+    if (!authorization) return undefined;
 
-    return authorization.split(' ')[1];
+    const [scheme, token] = authorization.split(' ');
+
+    if (scheme !== 'Bearer' || !token) return undefined;
+
+    return token;
   }
 }

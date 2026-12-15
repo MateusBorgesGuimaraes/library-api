@@ -11,6 +11,9 @@ import { EventsModule } from '../events/events.module.js';
 import { PostsModule } from '../posts/posts.module.js';
 import { UsersModule } from '../users/users.module.js';
 import { CategoriesModule } from '../categories/categories.module.js';
+import { APP_GUARD } from '@nestjs/core';
+import { RoutePolicyGuard } from '../auth/guards/route-policy.guard.js';
+import { AuthTokenGuard } from '../auth/guards/auth-token.guard.js';
 
 @Module({
   imports: [
@@ -42,6 +45,16 @@ import { CategoriesModule } from '../categories/categories.module.js';
     CategoriesModule,
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [
+    AppService,
+    {
+      provide: APP_GUARD,
+      useClass: AuthTokenGuard,
+    },
+    {
+      provide: APP_GUARD,
+      useClass: RoutePolicyGuard,
+    },
+  ],
 })
 export class AppModule {}
