@@ -47,6 +47,9 @@ export class User {
   @OneToMany(() => EventRegistration, (registration) => registration.user)
   eventRegistrations: Relation<EventRegistration[]>;
 
+  @Column({ default: true })
+  isActive: boolean;
+
   @CreateDateColumn()
   createdAt: Date;
 

@@ -51,6 +51,10 @@ export class AuthService {
       throw new UnauthorizedException('Credenciais inválidas');
     }
 
+    if (!user.isActive) {
+      throw new UnauthorizedException('Conta desativada');
+    }
+
     return this.createTokens(user);
   }
 
@@ -92,6 +96,10 @@ export class AuthService {
       );
 
       const user = await this.usersService.findOne(sub);
+
+      if (!user.isActive) {
+        throw new UnauthorizedException('Conta desativada');
+      }
 
       return this.createTokens(user);
     } catch {

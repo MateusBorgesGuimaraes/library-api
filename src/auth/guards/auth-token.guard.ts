@@ -11,12 +11,14 @@ import jwtConfig from '../config/jwt.config.js';
 import { type ConfigType } from '@nestjs/config';
 import { IS_PUBLIC_KEY, REQUEST_TOKEN_PAYLOAD_KEY } from '../auth.constants.js';
 import { Reflector } from '@nestjs/core';
+import { UsersService } from '../../users/users.service.js';
 
 @Injectable()
 export class AuthTokenGuard implements CanActivate {
   constructor(
     private readonly jwtService: JwtService,
     private readonly reflector: Reflector,
+    private readonly usersService: UsersService,
     @Inject(jwtConfig.KEY)
     private readonly jwtConfiguration: ConfigType<typeof jwtConfig>,
   ) {}
@@ -30,6 +32,7 @@ export class AuthTokenGuard implements CanActivate {
     if (isPublic) {
       return true;
     }
+
     const request = context.switchToHttp().getRequest<Request>();
     const token = this.extractTokenFromHeader(request);
 
@@ -37,16 +40,29 @@ export class AuthTokenGuard implements CanActivate {
       throw new UnauthorizedException('Não autenticado');
     }
 
-    try {
-      const payload = await this.jwtService.verifyAsync(
-        token,
-        this.jwtConfiguration,
-      );
+    let payload;
 
-      request[REQUEST_TOKEN_PAYLOAD_KEY] = payload;
+    try {
+      payload = await this.jwtService.verifyAsync(token, this.jwtConfiguration);
     } catch {
       throw new UnauthorizedException('Token inválido ou expirado');
     }
+
+    try {
+      const user = await this.usersService.findOne(payload.sub);
+
+      if (!user.isActive) {
+        throw new UnauthorizedException('Conta desativada');
+      }
+    } catch (error) {
+      if (error instanceof UnauthorizedException) {
+        throw error;
+      }
+
+      throw new UnauthorizedException('Usuário não autorizado');
+    }
+
+    request[REQUEST_TOKEN_PAYLOAD_KEY] = payload;
 
     return true;
   }
