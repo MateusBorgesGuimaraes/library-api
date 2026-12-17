@@ -1,13 +1,4 @@
-import {
-  Controller,
-  Get,
-  Patch,
-  Param,
-  Delete,
-  UseGuards,
-  Body,
-  Query,
-} from '@nestjs/common';
+import { Controller, Get, Patch, Param, Body, Query } from '@nestjs/common';
 import { UsersService } from './users.service.js';
 import { AuthTokenGuard } from '../auth/guards/auth-token.guard.js';
 import { TokenPayloadParam } from '../auth/params/token-payload.param.js';
@@ -19,7 +10,6 @@ import { PaginationQueryDto } from '../common/dto/pagination-query.dto.js';
 import { UpdateUserRoleDto } from './dto/update-user-role.dto.js';
 import { UpdateUserStatusDto } from './dto/update-user-status.dto.js';
 
-@UseGuards(AuthTokenGuard)
 @Controller('users')
 export class UsersController {
   constructor(private readonly usersService: UsersService) {}

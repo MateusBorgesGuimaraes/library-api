@@ -14,6 +14,7 @@ import { CategoriesModule } from '../categories/categories.module.js';
 import { APP_GUARD } from '@nestjs/core';
 import { RoutePolicyGuard } from '../auth/guards/route-policy.guard.js';
 import { AuthTokenGuard } from '../auth/guards/auth-token.guard.js';
+import { AuthorsModule } from '../authors/authors.module.js';
 
 @Module({
   imports: [
@@ -41,7 +42,7 @@ import { AuthTokenGuard } from '../auth/guards/auth-token.guard.js';
     EventsModule,
     PostsModule,
     UsersModule,
-    AuthModule,
+    AuthorsModule,
     CategoriesModule,
   ],
   controllers: [AppController],
