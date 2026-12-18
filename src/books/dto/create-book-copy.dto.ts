@@ -1,11 +1,11 @@
-import { IsNotEmpty, IsString, IsUUID, MaxLength } from 'class-validator';
+import { Type } from 'class-transformer';
+import { IsInt, IsOptional, Max, Min } from 'class-validator';
 
 export class CreateBookCopyDto {
-  @IsString()
-  @IsNotEmpty()
-  @MaxLength(50)
-  inventoryCode: string;
-
-  @IsUUID('4')
-  bookId: string;
+  @IsOptional()
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  @Max(50)
+  quantity: number = 1;
 }

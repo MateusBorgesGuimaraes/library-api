@@ -46,10 +46,6 @@ export class CreateBookDto {
   @MaxLength(100)
   language?: string;
 
-  @IsOptional()
-  @IsUrl()
-  coverImageUrl?: string;
-
   @IsArray()
   @ArrayUnique()
   @ArrayMaxSize(20)
