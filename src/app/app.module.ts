@@ -15,13 +15,14 @@ import { APP_GUARD } from '@nestjs/core';
 import { RoutePolicyGuard } from '../auth/guards/route-policy.guard.js';
 import { AuthTokenGuard } from '../auth/guards/auth-token.guard.js';
 import { AuthorsModule } from '../authors/authors.module.js';
+import { ScheduleModule } from '@nestjs/schedule';
 
 @Module({
   imports: [
     ConfigModule.forRoot({
       isGlobal: true,
     }),
-
+    ScheduleModule.forRoot(),
     TypeOrmModule.forRootAsync({
       inject: [ConfigService],
       useFactory: (configService: ConfigService) => ({
