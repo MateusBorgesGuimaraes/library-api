@@ -22,6 +22,9 @@ const editorPermissions = [
   RoutePolicies.POST_UPDATE,
   RoutePolicies.POST_DELETE,
   RoutePolicies.POST_PUBLISH,
+  RoutePolicies.POST_PUBLISH,
+  RoutePolicies.POST_READ_ALL,
+  RoutePolicies.POST_CATEGORY_MANAGE,
 
   RoutePolicies.EVENT_CREATE,
   RoutePolicies.EVENT_UPDATE,

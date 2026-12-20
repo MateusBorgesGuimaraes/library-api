@@ -27,6 +27,8 @@ export enum RoutePolicies {
   POST_UPDATE = 'post:update',
   POST_DELETE = 'post:delete',
   POST_PUBLISH = 'post:publish',
+  POST_READ_ALL = 'post:read:all',
+  POST_CATEGORY_MANAGE = 'post-category:manage',
 
   // Eventos
   EVENT_CREATE = 'event:create',

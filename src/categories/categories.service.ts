@@ -8,6 +8,7 @@ import { UpdateCategoryDto } from './dto/update-category.dto.js';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Category } from './entities/category.entity.js';
 import { Repository } from 'typeorm';
+import { slugify } from '../common/utils/slugify.js';
 
 @Injectable()
 export class CategoriesService {
@@ -17,7 +18,7 @@ export class CategoriesService {
   ) {}
 
   async create(createCategoryDto: CreateCategoryDto) {
-    const slug = this.slugfy(createCategoryDto.name);
+    const slug = slugify(createCategoryDto.name);
     const category = this.categoryRepository.create({
       name: createCategoryDto.name,
       slug: slug,
@@ -26,15 +27,6 @@ export class CategoriesService {
       throw new BadRequestException('Falha ao criar categoria.');
     }
     return await this.categoryRepository.save(category);
-  }
-
-  private slugfy(text: string) {
-    return text
-      .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-      .toLowerCase()
-      .trim()
-      .replace(/\s+/g, '-');
   }
 
   async findAll() {
@@ -58,7 +50,7 @@ export class CategoriesService {
   async update(id: string, updateCategoryDto: UpdateCategoryDto) {
     const data = {
       name: updateCategoryDto.name,
-      slug: this.slugfy(updateCategoryDto.name as string),
+      slug: slugify(updateCategoryDto.name as string),
     };
     const category = await this.categoryRepository.preload({
       id,

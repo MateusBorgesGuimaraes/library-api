@@ -9,6 +9,11 @@ import {
 import { PaginationQueryDto } from '../../common/dto/pagination-query.dto.js';
 import { PostStatus } from '../entities/post.entity.js';
 
+export enum PostSortBy {
+  TITLE = 'title',
+  CREATED_AT = 'createdAt',
+}
+
 export class FindPostsDto extends PaginationQueryDto {
   @IsOptional()
   @IsString()
@@ -22,4 +27,8 @@ export class FindPostsDto extends PaginationQueryDto {
   @IsOptional()
   @IsUUID('4')
   categoryId?: string;
+
+  @IsOptional()
+  @IsEnum(PostSortBy)
+  sortBy: PostSortBy = PostSortBy.TITLE;
 }
