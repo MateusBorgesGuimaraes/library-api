@@ -5,10 +5,13 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { User } from '../users/entities/user.entity.js';
 import { Event } from './entities/event.entity.js';
 import { EventRegistration } from './entities/event-registration.entity.js';
+import { EventRegistrationsController } from './event-registrations.controller.js';
+import { EventRegistrationsService } from './event-registrations.service.js';
+import { ImageStorageService } from '../common/storage/image-storage.service.js';
 
 @Module({
   imports: [TypeOrmModule.forFeature([User, Event, EventRegistration])],
-  controllers: [EventsController],
-  providers: [EventsService],
+  controllers: [EventsController, EventRegistrationsController],
+  providers: [EventsService, EventRegistrationsService, ImageStorageService],
 })
 export class EventsModule {}

@@ -1,17 +1,13 @@
 import {
   IsDateString,
-  IsEnum,
   IsInt,
   IsNotEmpty,
   IsOptional,
   IsString,
-  IsUrl,
   Max,
   MaxLength,
   Min,
 } from 'class-validator';
-
-import { EventStatus } from '../entities/event.entity.js';
 
 export class CreateEventDto {
   @IsString()
@@ -22,10 +18,6 @@ export class CreateEventDto {
   @IsString()
   @IsNotEmpty()
   description: string;
-
-  @IsOptional()
-  @IsUrl()
-  coverImageUrl?: string;
 
   @IsDateString()
   startAt: string;
@@ -43,8 +35,4 @@ export class CreateEventDto {
   @Min(1)
   @Max(10000)
   capacity?: number;
-
-  @IsOptional()
-  @IsEnum(EventStatus)
-  status?: EventStatus;
 }

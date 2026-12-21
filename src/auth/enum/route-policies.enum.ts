@@ -37,6 +37,7 @@ export enum RoutePolicies {
   EVENT_PUBLISH = 'event:publish',
   EVENT_REGISTER = 'event:register',
   EVENT_CANCEL_OWN = 'event:cancel:own',
+  EVENT_READ_ALL = 'event:read:all',
   EVENT_MANAGE_REGISTRATIONS = 'event:manage-registrations',
 
   // Administração de usuários

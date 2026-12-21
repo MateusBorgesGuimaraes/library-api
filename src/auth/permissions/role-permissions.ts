@@ -30,6 +30,7 @@ const editorPermissions = [
   RoutePolicies.EVENT_UPDATE,
   RoutePolicies.EVENT_DELETE,
   RoutePolicies.EVENT_PUBLISH,
+  RoutePolicies.EVENT_READ_ALL,
   RoutePolicies.EVENT_MANAGE_REGISTRATIONS,
 ];
 
